@@ -1,50 +1,97 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: (none) → 1.0.0 (initial ratification)
+Modified principles: N/A — initial document
+Added sections:
+  - I. Library-First
+  - II. CLI Interface
+  - III. Simplicity
+  - Technology Stack
+  - Development Workflow
+  - Governance
+Templates reviewed:
+  - .specify/templates/plan-template.md ✅ aligned (Constitution Check section present)
+  - .specify/templates/spec-template.md ✅ aligned (no constitution-specific structural changes required)
+  - .specify/templates/tasks-template.md ✅ aligned (phase structure matches library-first approach)
+  - .specify/templates/agent-file-template.md ✅ no outdated references
+Deferred TODOs:
+  - LANGUAGE: Technology stack not yet determined (specify in first feature plan)
+  - PACKAGE_MANAGER: Package manager not yet determined
+-->
+
+# hello-spec Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every feature MUST begin as a standalone library before any CLI wrapper or integration layer is
+added. Libraries MUST be:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Self-contained with no hidden side-effect dependencies on other project internals
+- Independently importable and usable without the CLI layer
+- Documented with a clear, single stated purpose; organizational-only libraries are not permitted
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: A library-first approach enforces clean separation of concerns, makes features reusable
+across contexts, and prevents coupling between the interface layer and core logic.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. CLI Interface
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Every library MUST expose its primary functionality through a CLI. The CLI MUST:
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Accept input via stdin and/or positional/named arguments
+- Emit primary output to stdout
+- Emit errors and diagnostic messages to stderr
+- Support at minimum a human-readable output format; JSON output SHOULD be supported where
+  structured data is returned
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: A consistent text-in/text-out contract makes features composable in shell pipelines,
+scriptable, and trivially testable without a dedicated test framework.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Simplicity
+
+Complexity MUST be justified. When two approaches achieve the same goal, the simpler one MUST be
+chosen unless a concrete, documented reason exists for the alternative. Specifically:
+
+- Apply YAGNI: do not implement for hypothetical future requirements
+- Prefer flat over nested structures
+- Introduce abstractions only when the same logic appears in three or more distinct places
+- Every deviation from simplicity MUST be recorded in the plan's Complexity Tracking table
+
+Rationale: Premature complexity is the primary source of maintenance burden. Every added
+abstraction must earn its place by solving an existing, not imagined, problem.
+
+## Technology Stack
+
+Records agreed technology decisions for the hello-spec project. Entries are updated as features
+are planned and MUST be reflected in each feature's `plan.md`.
+
+- **Language**: TODO(LANGUAGE): Not yet determined — specify in first feature plan
+- **Package manager**: TODO(PACKAGE_MANAGER): Not yet determined — specify in first feature plan
+- **Testing**: Tests are optional per project policy; if adopted, record runner here
+
+## Development Workflow
+
+- Feature work begins with a specification (`spec.md`) and implementation plan (`plan.md`) before
+  any code is written.
+- Tasks are tracked in `tasks.md` organized by user story to enable independent delivery.
+- Each user story MUST be independently implementable, testable, and demonstrable as an MVP slice.
+- Code MUST be committed after each completed task or logical group of tasks.
+- Complexity violations (deviations from Principle III) MUST be documented in the plan's
+  Complexity Tracking table with explicit justification before implementation begins.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other project practices and informal conventions. Any amendment
+requires:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. A written description of the change and its rationale.
+2. An update to the version line following semantic versioning:
+   - MAJOR: backward-incompatible governance changes or principle removals/redefinitions
+   - MINOR: new principle or section added, or materially expanded guidance
+   - PATCH: clarifications, wording fixes, non-semantic refinements
+3. Propagation checks across all dependent templates (plan, spec, tasks).
+
+All feature plans MUST include a Constitution Check section verifying alignment with all three
+principles before Phase 0 research begins. Non-compliant plans MUST not proceed to implementation.
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-28 | **Last Amended**: 2026-02-28
