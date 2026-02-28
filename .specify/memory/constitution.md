@@ -13,9 +13,7 @@ Templates reviewed:
   - .specify/templates/spec-template.md ✅ aligned (no constitution-specific structural changes required)
   - .specify/templates/tasks-template.md ✅ aligned (phase structure matches library-first approach)
   - .specify/templates/agent-file-template.md ✅ no outdated references
-Deferred TODOs:
-  - LANGUAGE: Technology stack not yet determined (specify in first feature plan)
-  - PACKAGE_MANAGER: Package manager not yet determined
+Deferred TODOs: none
 -->
 
 # hello-spec Constitution
@@ -65,9 +63,9 @@ abstraction must earn its place by solving an existing, not imagined, problem.
 Records agreed technology decisions for the hello-spec project. Entries are updated as features
 are planned and MUST be reflected in each feature's `plan.md`.
 
-- **Language**: TODO(LANGUAGE): Not yet determined — specify in first feature plan
-- **Package manager**: TODO(PACKAGE_MANAGER): Not yet determined — specify in first feature plan
-- **Testing**: Tests are optional per project policy; if adopted, record runner here
+- **Language**: Python 3 — single-file script, no dependencies beyond the standard library
+- **Package manager**: None — no external packages required
+- **Testing**: Tests are optional per project policy; if adopted, use `pytest`
 
 ## Development Workflow
 
